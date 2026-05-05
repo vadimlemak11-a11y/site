@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Веб-розробка</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: #0b1220;
+  color: #e5e7eb;
+}
+
+/* HEADER */
+header {
+  text-align: center;
+  padding: 120px 20px;
+  background: linear-gradient(135deg, #0a0f18, #4d5159);
+}
+
+header h1 {
+  font-size: 40px;
+}
+
+.btn {
+  padding: 14px 30px;
+  background: #3b82f6;
+  border-radius: 12px;
+  text-decoration: none;
+  color: white;
+  font-weight: 600;
+  transition: 0.3s;
+  display: inline-block;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(59,130,246,0.3);
+}
+
+/* SERVICES */
+section {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.services {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 30px;
+  width: 260px;
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  border-color: #3b82f6;
+}
+
+/* CONTACT */
+.contact {
+  background: #1e293b;
+  padding: 30px;
+  border-radius: 12px;
+  width: 300px;
+  margin: 50px auto;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.contact input {
+  width: 90%;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: none;
+}
+
+.contact button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  background: #0b244b;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.contact button:hover {
+  background: #2563eb;
+}
+
+/* ANIMATION */
+.hidden {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.6s ease;
+}
+
+.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .services {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+h1 {
+  font-size: 54px;
+  letter-spacing: -1px;
+}
+
+p {
+  color: #9ca3af;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Сайти для бізнесу</h1>
+  <p>Швидко • Сучасно • Недорого</p>
+</header>
+
+<section>
+  <h2>Що я роблю</h2>
+
+  <div class="services">
+
+    <div class="card hidden">
+      <h3>Лендінги</h3>
+      <p>Продаючі сторінки</p>
+    </div>
+
+    <div class="card hidden">
+      <h3>Візитки</h3>
+      <p>Для бізнесу</p>
+    </div>
+
+    <div class="card hidden">
+      <h3>Дизайн</h3>
+      <p>Сучасний вигляд сайтів</p>
+    </div>
+
+  </div>
+</section>
+
+<section>
+
+  <div class="contact hidden">
+    <h2>Зв'яжіться зі мною</h2>
+
+    <input type="text" id="name" placeholder="Ваше ім'я">
+    <input type="text" id="message" placeholder="Ваше повідомлення">
+
+    <button onclick="sendToTelegram()">Написати в Telegram</button>
+  </div>
+
+</section>
+
+<footer style="text-align:center; padding:20px; color:#64748b;">
+  © 2026 Веб-розробка
+</footer>
+
+<script>
+function sendToTelegram() {
+  let name = document.getElementById("name").value;
+  let message = document.getElementById("message").value;
+
+  if (name === "" || message === "") {
+    alert("Заповни всі поля!");
+    return;
+  }
+
+  let text = "Привіт! Мене звати " + name + ". " + message;
+  let url = "https." + encodeURIComponent(text);
+
+  window.open(url, "_blank");
+}
+
+/* ANIMATION */
+const elements = document.querySelectorAll('.hidden');
+
+window.addEventListener('scroll', () => {
+  elements.forEach(el => {
+    const top = el.getBoundingClientRect().top;
+
+    if (top < window.innerHeight - 50) {
+      el.classList.add('show');
+    }
+  });
+});
+</script>
+
+</body>
+</html>
